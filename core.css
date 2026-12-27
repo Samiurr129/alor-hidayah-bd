@@ -1,0 +1,50 @@
+@font-face{font-family:Anek;src:url(fonts/anek-bangla-bengali-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:Anek;src:url(fonts/anek-bangla-latin-wght-normal.woff2);font-weight:100 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2010-206F}
+@font-face{font-family:Quran;src:url(fonts/amiri-quran-arabic-400-normal.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.6 Anek,"Noto Sans Bengali",sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid #ffd35a;outline-offset:3px}
+[hidden]{display:none!important}
+.ar{font-family:Quran,serif;line-height:2.1;direction:rtl}
+
+/* the reader: one story as a picture book */
+#rd{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:var(--rc,#0b2f2b);color:#fff;transition:background-color .5s}
+#rd .bar{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:12px;align-items:center;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+#rd .dots{flex:1;display:flex;gap:4px}
+#rd .dots i{flex:1;height:4px;border-radius:2px;background:#ffffff55}
+#rd .dots i.on{background:#ffd35a}
+#rd .x{width:44px;height:44px;border-radius:50%;background:#0008;display:grid;place-items:center;flex:none}
+#rd .x svg{width:20px;height:20px}
+#rd .pages{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
+#rd section{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#rd figure{overflow:hidden}
+#rd figure img{object-position:50% 45%}
+#rd .say{padding:22px 22px max(28px,env(safe-area-inset-bottom));min-height:33vh;min-height:33dvh}
+#rd .say p:first-child{font-size:clamp(23px,6.2vw,34px);line-height:1.42;font-weight:600;text-wrap:pretty}
+#rd .src{margin-top:12px;font-size:15px;opacity:.85}
+#rd .last{display:block;overflow:auto;padding:84px 22px 40px}
+#rd .last>div{max-width:620px;margin:auto}
+#rd .last h2{font-size:clamp(30px,8vw,46px);line-height:1.25;margin-bottom:18px}
+#rd video{display:block;width:min(100%,300px);aspect-ratio:9/16;background:#000;border-radius:10px;margin-bottom:22px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.go a,.go button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 20px;border-radius:8px;background:#ffd35a;color:#17210a;font-weight:700;text-decoration:none}
+.go .q{background:#ffffff1f;color:#fff}
+.go svg{width:20px;height:20px;flex:none}
+#rd .nav{position:absolute;z-index:2;top:50%;width:48px;height:48px;border-radius:50%;background:#0009;display:none;place-items:center}
+#rd .nav svg{width:22px;height:22px}
+#rd .pv{left:16px}
+#rd .nx{right:16px}
+@media(min-width:800px) and (min-height:480px){
+#rd .nav{display:grid}
+#rd section:not(.last){grid-template:100%/minmax(0,46%) minmax(0,1fr)}
+#rd .say{align-self:center;padding:40px 9vw 40px 6vw}
+#rd .say p:first-child{font-size:clamp(30px,3.3vw,50px)}
+#rd .last>div{max-width:960px;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:center;min-height:calc(100dvh - 130px)}
+#rd .last>div:not(:has(video)){grid-template-columns:1fr;max-width:620px}
+#rd video{margin:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
