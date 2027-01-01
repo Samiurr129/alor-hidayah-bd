@@ -4,11 +4,11 @@ const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d
 const LINK = { fb: 'https://www.facebook.com/profile.php?id=61597782083804', ig: 'https://www.instagram.com/alor_hidayah_bd/' };
 const MONTH = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
 const dayName = s => { const [, m, d] = s.day.split('-').map(Number); return bn(d) + ' ' + MONTH[m - 1]; };
-const at = s => Date.parse(s.day + (s.at || 'T14:00:00Z'));          // 14:00 UTC is 8 PM in Dhaka
+const at = s => Date.parse(s.day + (s.at || 'T12:00:00Z'));          // 12:00 UTC is 6 PM in Dhaka
 const NOW = () => Date.now(), out = s => NOW() >= at(s);
 const LATEST = () => STORIES.filter(out).at(-1) || STORIES[0], NEXT = () => STORIES.find(s => !out(s));
 const dhaka = t => new Date(t + 216e5).toISOString().slice(0, 10);
-const when = s => { const d = (Date.parse(s.day) - Date.parse(dhaka(NOW()))) / 864e5; return d === 0 ? 'আজ রাত ৮টায়' : d === 1 ? 'আগামীকাল রাত ৮টায়' : dayName(s) + ', রাত ৮টায়'; };
+const when = s => { const d = (Date.parse(s.day) - Date.parse(dhaka(NOW()))) / 864e5; return d === 0 ? 'আজ সন্ধ্যা ৬টায়' : d === 1 ? 'আগামীকাল সন্ধ্যা ৬টায়' : dayName(s) + ', সন্ধ্যা ৬টায়'; };
 const ICON = { x: '<path d="M5 5l14 14M19 5L5 19"/>', l: '<path d="M15 4l-8 8 8 8"/>', r: '<path d="M9 4l8 8-8 8"/>', share: '<path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/>' };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 

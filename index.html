@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>হিদায়াতের আলো</title>
-<meta name="description" content="প্রতি রাত ৮টায় কুরআন ও সহিহ হাদিসের একটি গল্প, সহজ বাংলায়।">
+<meta name="description" content="প্রতিদিন সন্ধ্যা ৬টায় কুরআন ও সহিহ হাদিসের একটি গল্প, সহজ বাংলায়।">
 <meta property="og:type" content="website"><meta property="og:site_name" content="হিদায়াতের আলো"><meta property="og:locale" content="bn_BD">
-<meta property="og:title" content="হিদায়াতের আলো"><meta property="og:description" content="প্রতি রাত ৮টায় কুরআন ও সহিহ হাদিসের একটি গল্প, সহজ বাংলায়।"><meta property="og:url" content="https://samiurr129.github.io/alor-hidayah-bd/">
+<meta property="og:title" content="হিদায়াতের আলো"><meta property="og:description" content="প্রতিদিন সন্ধ্যা ৬টায় কুরআন ও সহিহ হাদিসের একটি গল্প, সহজ বাংলায়।"><meta property="og:url" content="https://samiurr129.github.io/alor-hidayah-bd/">
 <meta property="og:image" content="https://samiurr129.github.io/alor-hidayah-bd/share/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://samiurr129.github.io/alor-hidayah-bd/"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#06302b">
 <link rel="preload" href="fonts/tiro-bangla-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -60,13 +60,13 @@ footer{background:#ffe9a8;color:var(--ink);padding:0 clamp(20px,6vw,100px) 48px;
 <section class="read" id="read"></section>
 <section class="verse"><p class="ar" lang="ar">ٱللَّهُ وَلِيُّ ٱلَّذِينَ ءَامَنُواْ يُخۡرِجُهُم مِّنَ ٱلظُّلُمَٰتِ إِلَى ٱلنُّورِ</p><h2>যারা ঈমান এনেছে, আল্লাহ তাদের অভিভাবক। তিনি তাদের অন্ধকার থেকে আলোর দিকে বের করে আনেন।</h2><p>সূরা আল-বাকারা ২:২৫৭</p></section>
 <section class="day"><h2>গল্প ছোট, কিন্তু সূত্র সবসময় সাথে থাকে</h2><div class="how"><div><h3>কুরআন ও সহিহ হাদিস</h3><p>প্রতিটি ছবির নিচে আয়াত বা হাদিসের নম্বর লেখা থাকে। নিজে মিলিয়ে দেখুন।</p></div><div><h3>গান নেই</h3><p>শুধু কণ্ঠ আর প্রকৃতির শব্দ। পরিবারের সবাই একসাথে দেখতে পারেন।</p></div><div><h3>আদবের সাথে আঁকা</h3><p>কোনো নবী বা সাহাবির চেহারা দেখানো হয় না। ছবি ও কণ্ঠ AI দিয়ে তৈরি।</p></div></div>
-<div class="fol" id="follow"><a href="https://www.facebook.com/profile.php?id=61597782083804" target="_blank" rel="noopener"><b>Facebook</b><span>Alor Hidayah BD, প্রতি রাত ৮টায়</span></a><a href="https://www.instagram.com/alor_hidayah_bd/" target="_blank" rel="noopener"><b>Instagram</b><span>@alor_hidayah_bd, প্রতি রাত ৮টায়</span></a><a href="https://www.tiktok.com/@alor_hidayat" target="_blank" rel="noopener"><b>TikTok</b><span>@alor_hidayat, একই গল্প ইংরেজিতে</span></a></div></section>
+<div class="fol" id="follow"><a href="https://www.facebook.com/profile.php?id=61597782083804" target="_blank" rel="noopener"><b>Facebook</b><span>Alor Hidayah BD, প্রতিদিন সন্ধ্যা ৬টায়</span></a><a href="https://www.instagram.com/alor_hidayah_bd/" target="_blank" rel="noopener"><b>Instagram</b><span>@alor_hidayah_bd, প্রতিদিন সন্ধ্যা ৬টায়</span></a><a href="https://www.tiktok.com/@alor_hidayat" target="_blank" rel="noopener"><b>TikTok</b><span>@alor_hidayat, একই গল্প ইংরেজিতে</span></a></div></section>
 <footer>হিদায়াতের আলো, ঢাকা, বাংলাদেশ</footer>
 <noscript><p style="padding:20px">গল্পগুলো দেখতে JavaScript চালু করুন, অথবা Facebook ও Instagram-এ দেখুন।</p></noscript>
 <script src="stories.js"></script><script src="core.js"></script><script>
 start(() => {
   const n = NEXT(), l = LATEST();
-  $('#tonight').innerHTML = n ? `<strong>${when(n)}:</strong> ${n.title}। <span data-count></span>।` : '<span data-count></span>।';
+  $('#tonight').innerHTML = n ? `<strong>${when(n)}:</strong> ${n.title}${/[?!]$/.test(n.title) ? '' : '।'} <span data-count></span>।` : '<span data-count></span>।';
   $('#path').innerHTML = STORIES.map(s => { const o = out(s), t = o ? 'button' : 'div'; return `<${t} class="bay ${o ? 'on' : s === n ? 'next' : ''}" ${o ? `data-open="${s.id}"` : ''}><div class="win"><i></i><figure><img src="img/${s.cover}.webp" alt="" loading="lazy"></figure><svg class="lamp" viewBox="0 0 46 84" aria-hidden="true"><use href="#lamp"/></svg></div><div><h3>${s.a} ${s.b}</h3><p>${o ? 'গল্পটি পড়ুন' : when(s)}</p></div></${t}>`; }).join('');
   $('#read').innerHTML = `<figure><img src="img/${l.f[2].i}.webp" alt=""></figure><div><h2>${l.title}</h2><p>${l.f.slice(0, 3).map(f => f.t).join(' ')}</p><div class="go"><button data-open="${l.id}">পুরো গল্প পড়ুন ও দেখুন</button></div><p style="font-size:16px">সূত্র: ${l.f[0].s}</p></div>`;
   const p = $('#path'), c = $('.next', p) || $('.bay:last-child', p); p.scrollLeft = c.offsetLeft - p.offsetLeft - (p.clientWidth - c.offsetWidth) / 2;
